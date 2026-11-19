@@ -1,10 +1,15 @@
 local M = {}
-local WORDS = { 
-    boo = '👻', 
-    cdot = '⋅', 
-    alpha = 'α', 
-    to = '→' 
-  }
+local compls = {}
+
+-- TODO: Add description in the completion menu
+function M.add_desc_compl(inp_str, description, replacement)
+    -- TODO: No spaces in the input string
+    compls[inp_str] = replacement
+end
+
+function M.add_compl(inp_str, replacement)
+    M.add_desc_compl(inp_str, inp_str, replacement)
+end
 
 -- start is the column number you start replacing from
 -- base is the word till the cursor
@@ -19,7 +24,7 @@ end
 
 local function base_to_compl_items(base)
   local items = {}
-  for name, sym in pairs(WORDS) do
+  for name, sym in pairs(compls) do
     if vim.startswith(name, base) then
       table.insert(items, { word = sym, abbr = name, menu = sym, }) 
       -- TODO: equal = 1? I don't know why that might make sense
