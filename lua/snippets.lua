@@ -22,6 +22,8 @@ local function get_start_base()
   return start, before:sub(start)
 end
 
+-- I don't like the current algorithm.
+-- ss1 should be able to do s₁ 
 local function base_to_compl_items(base)
   local items = {}
   for name, sym in pairs(compls) do
